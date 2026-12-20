@@ -2,7 +2,7 @@
 
 <img src="docs/assets/banner.png" alt="Codex Pair: Claude and Codex on one team" width="100%">
 
-**Two AI models on one team. Claude leads the work, OpenAI Codex checks it, and you make the calls.**
+**Feel like your AI got worse this week? Put Claude and OpenAI Codex on the same team, so when one has an off day, the other catches it.**
 
 [![Claude Desktop extension](https://img.shields.io/badge/Claude%20Desktop-extension-DE7852?style=flat-square)](#install)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-supported-DE7852?style=flat-square)](#claude-code)
@@ -18,9 +18,16 @@
 
 ## Why pair two models?
 
-Every model has blind spots, and a model that reviews its own work tends to miss the same things twice. Codex Pair lets Claude hand a task to OpenAI Codex from inside your normal Claude chat. Codex, which this project calls **Astra**, can give a second opinion, attack a plan before you build it, review finished work, research how others solved the same problem, or do a build in a sandbox.
+If you use Claude or Codex every day, you've probably had weeks where one of them feels off. The answers get lazier, the code takes shortcuts, mistakes come with more confidence, or you keep hitting limits. A lot of people suspect models get quietly "nerfed" when a provider is short on compute or watching its budget. Nobody outside the labs can confirm that, and Codex Pair doesn't need it to be true.
 
-Claude then reports back in a short **pair card** that shows where the two models agree, where they disagree, and what needs your decision.
+The fix is the same either way. Don't depend on one model. Claude and Codex come from two different companies, with different infrastructure, budgets and training, so their bad days rarely line up. Codex Pair puts both on the same task:
+
+- 🏆 **You get the better of the two.** Each model checks the other, so a weak answer from one gets caught and improved by the other.
+- 🩺 **Off days get flagged.** If one model starts cutting corners, the other one's review points it out before it reaches you.
+- 🎯 **Blind spots cancel out.** Different training means different mistakes, and a model reviewing its own work tends to miss the same things twice.
+- 🔁 **You're never stuck with one provider.** If Codex hits its usage limit, Claude carries on alone, and you can lean on whichever model is having the better week.
+
+Inside your normal Claude chat, Claude can hand work to Codex (which this project calls **Astra**) for a second opinion, an attack on a plan before you build it, a review of finished work, research on how others solved the same problem, or a build in a sandbox. Claude then reports back in a short **pair card** that shows where the two agree, where they disagree, and what needs your decision.
 
 It runs on your own computer with the Codex CLI you're already logged in to. You don't need API keys or any extra server.
 
