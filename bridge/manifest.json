@@ -1,0 +1,105 @@
+{
+  "manifest_version": "0.3",
+  "name": "codex-pair-bridge",
+  "display_name": "Codex Pair (Astra bridge)",
+  "version": "0.1.1",
+  "description": "Lets Claude call OpenAI Codex (\"Astra\") on this computer for second opinions, ideation, plan critique, reviews, web research and builds.",
+  "long_description": "Runs the Codex CLI you already have installed and logged in with your ChatGPT account. Every mode except build is read-only; build uses Codex's workspace-write sandbox and only runs in a clean git repository so every change can be reviewed and undone. Each run is logged under ~/.codex-pair, and astra_monitor opens a live window showing what Astra is doing. Use together with the codex-pair skill.",
+  "author": {
+    "name": "Florian Daefler"
+  },
+  "homepage": "https://github.com/ranbirdaefler/codex-pair",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ranbirdaefler/codex-pair.git"
+  },
+  "documentation": "https://github.com/ranbirdaefler/codex-pair#readme",
+  "support": "https://github.com/ranbirdaefler/codex-pair/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs"
+      ],
+      "env": {
+        "CODEX_PAIR_CODEX_PATH": "${user_config.codex_path}",
+        "CODEX_PAIR_MODEL": "${user_config.model}",
+        "CODEX_PAIR_REVIEW_EFFORT": "${user_config.review_effort}",
+        "CODEX_PAIR_BUILD_EFFORT": "${user_config.build_effort}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "astra_status",
+      "description": "Check that Codex is installed and logged in."
+    },
+    {
+      "name": "astra_start",
+      "description": "Send a brief to Astra: consult, ideate, critique, review, research or build."
+    },
+    {
+      "name": "astra_wait",
+      "description": "Wait for a running Astra job and get its answer."
+    },
+    {
+      "name": "astra_cancel",
+      "description": "Stop a running Astra job."
+    },
+    {
+      "name": "astra_jobs",
+      "description": "List recent Astra jobs."
+    },
+    {
+      "name": "pair_git_diff",
+      "description": "Read-only view of uncommitted changes in a repository."
+    },
+    {
+      "name": "astra_monitor",
+      "description": "Open a live window showing what Astra is doing."
+    }
+  ],
+  "user_config": {
+    "codex_path": {
+      "type": "string",
+      "title": "Codex CLI path (optional)",
+      "description": "Leave empty to find codex automatically. Otherwise the full path to codex.exe or codex.cmd.",
+      "default": "",
+      "required": false
+    },
+    "model": {
+      "type": "string",
+      "title": "Model (optional)",
+      "description": "Leave empty to use Codex's configured model, or e.g. gpt-6.3-astra.",
+      "default": "",
+      "required": false
+    },
+    "review_effort": {
+      "type": "string",
+      "title": "Default effort for reading modes",
+      "description": "low, medium, high, xhigh or max. Medium is cheaper and guesses least on facts.",
+      "default": "medium",
+      "required": false
+    },
+    "build_effort": {
+      "type": "string",
+      "title": "Default effort for builds",
+      "description": "low, medium, high, xhigh, max or persistent.",
+      "default": "high",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "license": "MIT"
+}

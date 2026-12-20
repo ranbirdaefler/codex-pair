@@ -1,0 +1,30 @@
+{
+  "name": "codex-pair",
+  "version": "0.1.1",
+  "description": "Pair Claude with OpenAI Codex: a local MCP bridge plus a Claude skill for second opinions, plan critique, reviews, research and delegated builds.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Florian Daefler",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ranbirdaefler/codex-pair.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node test/smoke.mjs",
+    "start": "node bridge/src/index.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.2"
+  }
+}
